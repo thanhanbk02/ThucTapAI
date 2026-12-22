@@ -127,13 +127,4 @@ Trong phiên video, chuỗi nhìn thấy là: nhận brief/ảnh → đọc guid
 
 - **H19.** (Trung bình) Người quản trị có thể cấu hình quyền, an toàn, model và credit; người dùng cũng có thể quản lý nguồn hướng dẫn cho agent. [E9, E10, E12, E13, E15] Tôi thấy các mục cài đặt này trên giao diện nhưng chưa thay đổi để kiểm tra tác động của từng mục lên agent.
 
-
-## Những việc cần kiểm tra thêm
-
-1. **Loop:** Chạy một session mới có tác vụ hai bước và yêu cầu sửa sau kết quả trung gian; ghi thời điểm, bước, input/output hiển thị và chi phí. So sánh với một tác vụ chỉ trả lời văn bản. Không suy ra độ trễ hay song song từ trace tĩnh.
-2. **Context/memory:** Dùng ghi chú và asset thử không nhạy cảm, thay đổi một biến giữa hai session, hỏi lại rồi xóa ghi chú; ghi chính xác nguồn nào được nhắc và phân biệt recall với việc truy cập lại tài nguyên. Chưa có kiểm thử này nên không biết retrieval, compaction, context window hay TTL.
-3. **Playbook/workflow:** Dùng playbook và workflow thử được phép tạo, quan sát bước được đọc, việc dừng xin đầu vào và lịch sử chạy. So sánh cùng brief có/không có playbook; chưa biết agent có tuân thủ mọi hướng dẫn.
-4. **Guardrails và human approval:** Chỉ thử bằng dữ liệu và tài khoản thử được cấp phép; theo dõi một yêu cầu Approval từ tạo tới chấp nhận/từ chối. Kiểm tra quyền và cấu hình policy trong môi trường phù hợp; không diễn giải nhãn UI là bảo đảm đã kiểm thử.
-5. **Lỗi và thời gian:** Ghi timestamp cho các bước thực tế, thử lỗi có thể phục hồi trong môi trường thử, đối chiếu trạng thái tool với output. Không có số đo latency, retry, timeout hay queue đáng tin cậy trong bằng chứng hiện tại.
-
 Không thể xác định từ các quan sát hiện có: system prompt, số agent hoặc model thực tế, chiến lược lập kế hoạch, cách chọn tool, điều kiện kết thúc, hạ tầng queue, khả năng retry, ranh giới cách ly hay cấu trúc lưu trữ nội bộ.
