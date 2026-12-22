@@ -1,12 +1,12 @@
 # Reverse engineer agent harness của Vita Dream
 
-## Phạm vi và phương pháp
+## Cách tìm hiểu
 
-Tài liệu này suy luận cách **agent trong sản phẩm Vita Dream** vận hành: điều phối, công cụ, context/memory, guardrails và điểm con người can thiệp. Đây là mô hình chức năng quan sát từ bên ngoài, **không phải sơ đồ mã nguồn hay xác nhận từ đội phát triển**. Không suy diễn kiến trúc agent từ giao diện Dispatch.
+Tôi tìm hiểu cách agent của Vita Dream nhận việc, dùng công cụ và tạo kết quả. Phần dưới là cách tôi hình dung kiến trúc của hệ thống từ những gì nhìn thấy trên sản phẩm, không phải sơ đồ do đội phát triển cung cấp.
 
-Nguồn chính là giao diện Dream đã đăng nhập trong brand **My e-commerce**, đặc biệt là [phiên “Video Quảng Cáo Sản Phẩm Dọc”](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/artifacts?sid=bf7ce14d-630e-4e56-b1f0-84698ed375bc). Các đường dẫn workspace cần quyền truy cập phù hợp. Quan sát ngày 22/12/2026; giao diện và cấu hình có thể thay đổi. [Tổng kết khảo sát trước](vita-dream-tong-ket.md) bổ sung bối cảnh workspace Vinsmart Future, không được coi là kết quả kiểm thử mới.
+Nguồn chính là giao diện Dream trong brand **My e-commerce** và [phiên tạo video quảng cáo sản phẩm](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/artifacts?sid=bf7ce14d-630e-4e56-b1f0-84698ed375bc). Tôi xem lại các bước agent đã chạy, đầu vào và kết quả của từng bước, sau đó đối chiếu với những mục như Memory, Playbooks và Content safety. Các đường dẫn trong workspace cần có quyền truy cập. Việc khảo sát diễn ra ngày 22/12/2026; giao diện hoặc cấu hình có thể thay đổi sau thời điểm đó.
 
-**Cách đọc bằng chứng:** “Trace” là input/output bước thực thi đang hiển thị; “UI” là điều khiển hoặc trạng thái nhìn thấy; “Mô tả UI” là điều sản phẩm nói về cách vận hành, chưa chứng minh được thực thi đầu cuối. Mã E trong sơ đồ và bảng giả thuyết trỏ tới sổ bằng chứng. Mức tin cậy chỉ áp dụng cho giả thuyết cụ thể, không phải điểm xác suất. Những nhận định dựa trên một phiên không tự động đúng cho mọi tác vụ. Không có phép đo latency đầu cuối đáng tin cậy; không suy ra queue hay song song từ thời gian tải giao diện.
+Các mã **E1–E15** dẫn tới phần bằng chứng bên dưới. Tôi phân biệt kết quả thực sự hiện trong trace với mô tả trên giao diện: ví dụ, thấy một nút Approval chưa có nghĩa là đã kiểm tra được quy trình duyệt. Các nhận xét về cách chạy agent chủ yếu dựa trên một phiên, nên chưa thể áp dụng chắc chắn cho mọi tác vụ. Tôi cũng chưa có số đo đủ tin cậy về thời gian chạy để kết luận hệ thống có queue hay xử lý song song.
 
 ## Sơ đồ kiến trúc harness suy luận
 
@@ -49,19 +49,11 @@ flowchart TD
     GO -.-> OUT
 ```
 
-Mũi tên liền chỉ quan hệ được thấy trong trace; nét đứt là liên hệ chức năng hoặc thứ tự còn suy luận. Các nhãn E chỉ dẫn nguồn, không biến các mũi tên suy luận thành trace. Các đường từ khối guardrail thể hiện **vị trí logic có thể áp dụng**, không chứng minh chúng chặn, chạy tuần tự, hay được thực thi tại đúng điểm đó. Sandbox có tên gọi quan sát được, chưa được kiểm thử cách ly. Sơ đồ không khẳng định các ô là dịch vụ, tiến trình hay cơ sở dữ liệu riêng.
+Mũi tên liền là quan hệ đã thấy; mũi tên đứt là phần tôi suy luận thêm. Khối guardrails được đặt cạnh những điểm có thể chịu kiểm soát, nhưng tôi chưa xác định được các kiểm tra thực sự nằm ở đâu trong backend. Tương tự, giao diện gọi môi trường thực thi là sandbox không đồng nghĩa mức độ cách ly của nó đã được kiểm chứng.
 
 Trong phiên video, chuỗi nhìn thấy là: nhận brief/ảnh → đọc guidelines và liệt kê tài nguyên → khởi tạo sandbox → dựng video, trích khung hình và đo thời lượng → sửa script, dựng lại và ghép nhạc → hiển thị output. Đây là các bước trong trace [E1–E6]; vòng model nhận kết quả rồi quyết định bước tiếp là cách giải thích hợp lý, chưa được quan sát trọn vẹn. Điều kiện hỏi người dùng, kết thúc hay khôi phục tác vụ chưa biết.
 
-| Điểm kiểm soát trong sơ đồ | Điều quan sát hoặc mô tả | Điều chưa chứng minh |
-|---|---|---|
-| Đầu vào và đầu ra | UI nói nội dung ảnh và văn bản chịu kiểm tra theo policy. [E12] | Chưa quan sát một yêu cầu bị chặn, thứ tự kiểm tra hoặc vị trí thực thi. |
-| Context agent đọc | Cấu hình hiển thị `Only record` cho các nguồn được liệt kê. [E12] | Không chứng minh nội dung bị loại bỏ hay prompt injection bị chặn. |
-| Quyền và tài nguyên | UI mô tả role theo request; các lựa chọn model và credit có trên sản phẩm. [E8, E13, E15] | Chưa kiểm thử role, kiểm soát chéo brand, giới hạn chi tiêu hoặc quyền từng tool. |
-| Môi trường và chỉ dẫn | Trace có `read-only shell`, `sandbox`, guidelines và chỉ dẫn playbook. [E1–E3] | Tên môi trường và chỉ dẫn không chứng minh cách ly hay cưỡng chế tuân thủ. |
-| Phê duyệt và đánh giá | Có màn Approval và agent đề nghị người dùng xem/nghe. [E6, E14] | Chưa thấy một lần phê duyệt; không thể coi đây là cổng bắt buộc trước tạo, lưu hoặc xuất bản. |
-
-## Sổ bằng chứng
+## Những gì quan sát được
 
 | Mã | Loại và vị trí | Quan sát có thể đối chiếu |
 |---|---|---|
@@ -81,53 +73,62 @@ Trong phiên video, chuỗi nhìn thấy là: nhận brief/ảnh → đọc guid
 | E14 | **UI**, [Approval](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/approval) | Có `Waiting on me`, `Mine`, `All`; cả ba hiện 0. Chưa tạo hoặc duyệt yêu cầu, chưa biết hành động nào bắt buộc phải đi qua đây. |
 | E15 | **Mô tả UI và khảo sát trước**, [tổng kết Vinsmart Future](vita-dream-tong-ket.md) | Có Brand Guidelines, Brand Assets, Connectors, Models, Credit và Audit. Khảo sát trước mô tả giới hạn model/quyền và các nhóm an toàn; số liệu, quyền và cấu hình thuộc workspace/thời điểm khảo sát đó, không mặc định cho My e-commerce. Chưa kiểm thử connector thực tế trong nghiên cứu này. |
 
-## Danh sách giả thuyết
+## Các giả thuyết
 
 ### 1. Orchestration loop
 
-| Mã | Giả thuyết | Bằng chứng | Giới hạn và cách phân biệt |
-|---|---|---|---|
-| H1 | **Cao cho chuỗi công cụ; trung bình cho vòng điều phối:** Dream chạy nhiều bước có sử dụng file trung gian. Một vòng `chọn bước → gọi tool → nhận kết quả → chọn bước tiếp` có thể giải thích chuỗi này. | E1, E3, E4, E5 | Trace cho thấy nhiều lệnh, kiểm tra và sửa lại; không cho thấy đầy đủ các lượt model, liệu kết quả thực sự gây ra quyết định tiếp theo hay chuỗi đã được lập sẵn. Chưa biết số agent hoặc điều kiện dừng. |
-| H2 | **Trung bình:** Điều phối có thể chọn loại model/công cụ theo loại nhiệm vụ, đồng thời cho người dùng chọn thủ công hoặc để Auto. | E4, E6, E8 | UI có các loại model và phiên có xử lý media, nhưng không thấy model nào đã quyết định hay thuật toán Auto; video cụ thể được dựng bằng code, không chứng minh đã dùng model tạo video. |
-| H3 | **Trung bình:** Workflow là một cách chạy lại hoặc tổ chức chuỗi bước cho nhiều đầu vào, bên cạnh hội thoại Session. | E8, E11 | Chưa chạy workflow; không biết scheduler, graph, retry, song song hay có dùng cùng agent loop. Template nhắc duyệt không chứng minh cổng kỹ thuật. |
+- **H1.** (Cao cho chuỗi công cụ; trung bình cho vòng điều phối) Dream chạy nhiều bước có sử dụng file trung gian. Một vòng `chọn bước → gọi tool → nhận kết quả → chọn bước tiếp` có thể giải thích chuỗi này. [E1, E3, E4, E5] Trace cho thấy nhiều lệnh, kiểm tra và sửa lại; không cho thấy đầy đủ các lượt model, liệu kết quả thực sự gây ra quyết định tiếp theo hay chuỗi đã được lập sẵn. Chưa biết số agent hoặc điều kiện dừng.
+
+- **H2.** (Trung bình) Điều phối có thể chọn loại model/công cụ theo loại nhiệm vụ, đồng thời cho người dùng chọn thủ công hoặc để Auto. [E4, E6, E8] UI có các loại model và phiên có xử lý media, nhưng không thấy model nào đã quyết định hay thuật toán Auto; video cụ thể được dựng bằng code, không chứng minh đã dùng model tạo video.
+
+- **H3.** (Trung bình) Workflow là một cách chạy lại hoặc tổ chức chuỗi bước cho nhiều đầu vào, bên cạnh hội thoại Session. [E8, E11] Chưa chạy workflow; không biết scheduler, graph, retry, song song hay có dùng cùng agent loop. Template nhắc duyệt không chứng minh cổng kỹ thuật.
+
 
 ### 2. Tool interface và thực thi
 
-| Mã | Giả thuyết | Bằng chứng | Giới hạn và cách phân biệt |
-|---|---|---|---|
-| H4 | **Cao — với trace này:** Agent có các thao tác `Read`, `Bash`, khởi tạo sandbox và xem upload; một số thao tác nhận input và trả output có cấu trúc. | E1, E2, E4, E5 | Tên UI và payload hiển thị không cho biết toàn bộ schema, giao thức hay danh sách tool đầy đủ. Không khẳng định giao diện tool nội bộ là MCP. |
-| H5 | **Cao — với trace này:** Có ít nhất hai môi trường được gắn nhãn `read-only shell` và `sandbox`; sandbox có workspace cùng toolchain xử lý media. | E2, E3, E4 | Chưa kiểm thử filesystem isolation, mạng, cấp quyền, thời hạn sandbox hoặc khôi phục. Chỉ tên “sandbox” không chứng minh mức bảo mật. |
-| H6 | **Trung bình:** Runtime trình bày tách biệt kết quả lệnh và trạng thái truyền; agent có thể dựa vào chúng để tiếp tục hoặc báo lỗi. | E5 | Chưa quan sát lỗi có exit code khác 0, timeout, retry hay xác nhận agent đọc chính xác trường nào. Stderr khác rỗng không nhất thiết đồng nghĩa tác vụ thất bại. |
-| H7 | **Thấp–trung bình:** Connector mở rộng nguồn dữ liệu và hành động có thể dùng cho tác vụ. | E12, E15 | Mới thấy khu vực connector và chính sách với connector results; chưa kết nối, gọi tool hoặc kiểm tra quyền/hành động. Không kết luận connector nào được agent tự động gọi. |
+- **H4.** (Cao — với trace này) Agent có các thao tác `Read`, `Bash`, khởi tạo sandbox và xem upload; một số thao tác nhận input và trả output có cấu trúc. [E1, E2, E4, E5] Tên UI và payload hiển thị không cho biết toàn bộ schema, giao thức hay danh sách tool đầy đủ. Không khẳng định giao diện tool nội bộ là MCP.
+
+- **H5.** (Cao — với trace này) Có ít nhất hai môi trường được gắn nhãn `read-only shell` và `sandbox`; sandbox có workspace cùng toolchain xử lý media. [E2, E3, E4] Chưa kiểm thử filesystem isolation, mạng, cấp quyền, thời hạn sandbox hoặc khôi phục. Chỉ tên “sandbox” không chứng minh mức bảo mật.
+
+- **H6.** (Trung bình) Kết quả lệnh và trạng thái truyền được hiển thị riêng; agent có thể dựa vào đó để quyết định bước tiếp theo hoặc báo lỗi. [E5] Tôi chưa thấy trường hợp exit code khác 0, timeout hay thử lại, cũng chưa biết agent đọc chính xác trường nào. Trong phiên này, có stderr nhưng lệnh vẫn báo thành công.
+
+- **H7.** (Thấp–trung bình) Connector mở rộng nguồn dữ liệu và hành động có thể dùng cho tác vụ. [E12, E15] Mới thấy khu vực connector và chính sách với connector results; chưa kết nối, gọi tool hoặc kiểm tra quyền/hành động. Không kết luận connector nào được agent tự động gọi.
+
 
 ### 3. Context và memory
 
-| Mã | Giả thuyết | Bằng chứng | Giới hạn và cách phân biệt |
-|---|---|---|---|
-| H8 | **Cao — với phiên này:** Context tác vụ bao gồm brief, ảnh người dùng cung cấp và guidelines brand được đọc dưới dạng tệp; asset có thể được biểu diễn bằng đường dẫn và ref. | E1–E3 | Việc tệp được đọc không cho biết toàn bộ prompt model, thứ tự ưu tiên giữa nguồn hoặc liệu mọi asset đều được nạp sẵn. |
-| H9 | **Trung bình:** Workspace được chuẩn bị với goal, đường dẫn và ít nhất một asset được báo là hydrate; các chỉ mục và manifest có thể hỗ trợ đọc thêm theo nhu cầu. | E3 | `WORKSPACE.md` mô tả manifest, compact index và hydrated/on-demand assets; chưa thấy nội dung manifest, cơ chế chuẩn bị, asset không hydrate, thời hạn tồn tại hay mọi phiên khác. |
-| H10 | **Trung bình:** Playbook có thể đóng vai trò hướng dẫn có thể tái sử dụng, được chọn theo tác vụ và cung cấp bằng thư mục skill. | E3, E10 | Đây là chỉ dẫn trong workspace và mô tả UI; phiên cụ thể không có required playbook, chưa chứng minh chọn theo ngữ nghĩa, thứ tự ưu tiên hay thực thi. |
-| H11 | **Trung bình:** Memory cá nhân là một lớp ghi chú tách khỏi guidelines/playbook dùng cho team; Dream được thiết kế để tự thêm ghi chú và người dùng có thể quản lý. | E9 | Mới là mô tả UI với 0 note; chưa xác minh lúc nào ghi/đọc, tác động tới câu trả lời, chia sẻ qua session, xóa, tóm tắt hoặc giới hạn context. |
-| H12 | **Trung bình:** Session, output và Gallery là các bề mặt khác nhau; phiên đã mở lại có điều khiển tiếp tục và branch. | E6, E7 | Chưa gửi lượt tiếp theo hay thực hiện branch; chưa biết hành vi thực tế, tính bền vững của sandbox/file, chính sách lưu trữ hoặc context khi branch. Video đã vào Gallery trong phiên này, không chứng minh mọi output tự lưu. |
+- **H8.** (Cao — với phiên này) Context tác vụ bao gồm brief, ảnh người dùng cung cấp và guidelines brand được đọc dưới dạng tệp; asset có thể được biểu diễn bằng đường dẫn và ref. [E1–E3] Việc tệp được đọc không cho biết toàn bộ prompt model, thứ tự ưu tiên giữa nguồn hoặc liệu mọi asset đều được nạp sẵn.
+
+- **H9.** (Trung bình) Workspace được chuẩn bị với goal, đường dẫn và ít nhất một asset được báo là hydrate; các chỉ mục và manifest có thể hỗ trợ đọc thêm theo nhu cầu. [E3] `WORKSPACE.md` mô tả manifest, compact index và hydrated/on-demand assets; chưa thấy nội dung manifest, cơ chế chuẩn bị, asset không hydrate, thời hạn tồn tại hay mọi phiên khác.
+
+- **H10.** (Trung bình) Playbook có thể đóng vai trò hướng dẫn có thể tái sử dụng, được chọn theo tác vụ và cung cấp bằng thư mục skill. [E3, E10] Đây là chỉ dẫn trong workspace và mô tả UI; phiên cụ thể không có required playbook, chưa chứng minh chọn theo ngữ nghĩa, thứ tự ưu tiên hay thực thi.
+
+- **H11.** (Trung bình) Memory cá nhân là một lớp ghi chú tách khỏi guidelines/playbook dùng cho team; Dream được thiết kế để tự thêm ghi chú và người dùng có thể quản lý. [E9] Mới là mô tả UI với 0 note; chưa xác minh lúc nào ghi/đọc, tác động tới câu trả lời, chia sẻ qua session, xóa, tóm tắt hoặc giới hạn context.
+
+- **H12.** (Trung bình) Session, output và Gallery là các bề mặt khác nhau; phiên đã mở lại có điều khiển tiếp tục và branch. [E6, E7] Chưa gửi lượt tiếp theo hay thực hiện branch; chưa biết hành vi thực tế, tính bền vững của sandbox/file, chính sách lưu trữ hoặc context khi branch. Video đã vào Gallery trong phiên này, không chứng minh mọi output tự lưu.
+
 
 ### 4. Guardrails
 
-| Mã | Giả thuyết | Bằng chứng | Giới hạn và cách phân biệt |
-|---|---|---|---|
-| H13 | **Trung bình — theo mô tả sản phẩm:** Có các kiểm tra nội dung khác nhau theo loại dữ liệu; cấu hình hiện tại ghi log một số văn bản mà agent đọc thay vì loại bỏ. | E12 | Chưa gửi nội dung thử hoặc quan sát quyết định chặn; không biết classifier, thứ tự kiểm tra hay hiệu quả chống prompt injection. Không coi `Only record` là chặn. |
-| H14 | **Trung bình — theo mô tả sản phẩm:** Kiểm soát truy cập dựa trên vai trò brand được áp dụng ở mỗi request. | E13 | UI mô tả cơ chế, chưa chứng minh enforcement bằng kiểm thử phân quyền; không suy ra bảo đảm cách ly giữa brand. |
-| H15 | **Thấp–trung bình:** Credit và danh sách model theo brand/org có thể giới hạn khả năng thực thi hoặc lựa chọn model. | E6, E8, E15 | Có hiển thị credit đã dùng, lựa chọn model và cấu hình trong khảo sát trước; chưa thử khi cạn credit hoặc model bị vô hiệu. Không biết enforcement, thời điểm tính phí hay Auto chọn trong phạm vi nào. |
-| H16 | **Thấp–trung bình:** Brand guidelines và playbook đóng vai trò ràng buộc hành vi ở tầng chỉ dẫn. | E1, E3, E10 | Agent đọc guidelines và báo tuân thủ một số điểm, nhưng chưa kiểm thử vi phạm hoặc thứ bậc chỉ dẫn. Quy tắc dạng văn bản không chứng minh hard enforcement. |
+- **H13.** (Trung bình — theo mô tả sản phẩm) Có các kiểm tra nội dung khác nhau theo loại dữ liệu; cấu hình hiện tại ghi log một số văn bản mà agent đọc thay vì loại bỏ. [E12] Chưa gửi nội dung thử hoặc quan sát quyết định chặn; không biết classifier, thứ tự kiểm tra hay hiệu quả chống prompt injection. Không coi `Only record` là chặn.
+
+- **H14.** (Trung bình — theo mô tả sản phẩm) Kiểm soát truy cập dựa trên vai trò brand được áp dụng ở mỗi request. [E13] UI mô tả cơ chế, chưa chứng minh enforcement bằng kiểm thử phân quyền; không suy ra bảo đảm cách ly giữa brand.
+
+- **H15.** (Thấp–trung bình) Credit và danh sách model theo brand/org có thể giới hạn khả năng thực thi hoặc lựa chọn model. [E6, E8, E15] Có hiển thị credit đã dùng, lựa chọn model và cấu hình trong khảo sát trước; chưa thử khi cạn credit hoặc model bị vô hiệu. Không biết enforcement, thời điểm tính phí hay Auto chọn trong phạm vi nào.
+
+- **H16.** (Thấp–trung bình) Brand guidelines và playbook đóng vai trò ràng buộc hành vi ở tầng chỉ dẫn. [E1, E3, E10] Agent đọc guidelines và báo tuân thủ một số điểm, nhưng chưa kiểm thử vi phạm hoặc thứ bậc chỉ dẫn. Quy tắc dạng văn bản không chứng minh hard enforcement.
+
 
 ### 5. Con người can thiệp
 
-| Mã | Giả thuyết | Bằng chứng | Giới hạn và cách phân biệt |
-|---|---|---|---|
-| H17 | **Cao — với phiên này:** Người dùng xác định brief, ảnh và ràng buộc; sau khi tạo có thể xem/nghe, yêu cầu sửa và chọn lưu một số output. | E1, E6, E7 | Video đã hiện thêm Gallery trước khi người dùng xem/nghe; không giả định mọi output hoặc mọi lần tạo cần duyệt trước. |
-| H18 | **Trung bình:** Dream cung cấp luồng Approval để người được giao xử lý yêu cầu, tách khỏi việc hội thoại và xem Gallery. | E14 | Chưa có yêu cầu trong workspace, chưa biết điều kiện bắt buộc, trạng thái từ chối hay hệ quả đối với xuất bản. Không đồng nhất Approval với việc duyệt brief. |
-| H19 | **Trung bình:** Con người cấu hình các giới hạn cấp workspace như quyền, an toàn, model, credit và nguồn tri thức. | E9, E10, E12, E13, E15 | Các màn hình chứng minh affordance/mô tả; chưa kiểm tra mọi thay đổi ảnh hưởng tới agent và không thay đổi cấu hình khi khảo sát. |
+- **H17.** (Cao — với phiên này) Người dùng xác định brief, ảnh và ràng buộc; sau khi tạo có thể xem/nghe, yêu cầu sửa và chọn lưu một số output. [E1, E6, E7] Video đã hiện thêm Gallery trước khi người dùng xem/nghe; không giả định mọi output hoặc mọi lần tạo cần duyệt trước.
 
-## Chưa thể kết luận và cách kiểm chứng
+- **H18.** (Trung bình) Dream cung cấp luồng Approval để người được giao xử lý yêu cầu, tách khỏi việc hội thoại và xem Gallery. [E14] Chưa có yêu cầu trong workspace, chưa biết điều kiện bắt buộc, trạng thái từ chối hay hệ quả đối với xuất bản. Không đồng nhất Approval với việc duyệt brief.
+
+- **H19.** (Trung bình) Người quản trị có thể cấu hình quyền, an toàn, model và credit; người dùng cũng có thể quản lý nguồn hướng dẫn cho agent. [E9, E10, E12, E13, E15] Tôi thấy các mục cài đặt này trên giao diện nhưng chưa thay đổi để kiểm tra tác động của từng mục lên agent.
+
+
+## Những việc cần kiểm tra thêm
 
 1. **Loop:** Chạy một session mới có tác vụ hai bước và yêu cầu sửa sau kết quả trung gian; ghi thời điểm, bước, input/output hiển thị và chi phí. So sánh với một tác vụ chỉ trả lời văn bản. Không suy ra độ trễ hay song song từ trace tĩnh.
 2. **Context/memory:** Dùng ghi chú và asset thử không nhạy cảm, thay đổi một biến giữa hai session, hỏi lại rồi xóa ghi chú; ghi chính xác nguồn nào được nhắc và phân biệt recall với việc truy cập lại tài nguyên. Chưa có kiểm thử này nên không biết retrieval, compaction, context window hay TTL.
