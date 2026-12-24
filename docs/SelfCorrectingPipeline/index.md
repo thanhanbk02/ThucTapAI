@@ -34,7 +34,6 @@ Brief mẫu cố ý đặt màu chữ tương phản thấp, headline dài và C
 ## Mã nguồn và kiểm thử
 
 - [Mã nguồn pipeline](https://github.com/thanhanbk02/ThucTapAI/tree/main/creative-pipeline)
-- [Hướng dẫn chạy từng bước](https://github.com/thanhanbk02/ThucTapAI/blob/main/creative-pipeline/RUN_GUIDE.md)
 - [Bộ kiểm thử](https://github.com/thanhanbk02/ThucTapAI/blob/main/creative-pipeline/test.cjs) gồm 11 ca; lần chạy trên máy phát triển đạt 11/11, trong đó có đầu vào XML lỗi, chữ rộng và trường hợp không có màu phù hợp.
 
 ## Giới hạn
