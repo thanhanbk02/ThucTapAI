@@ -1,0 +1,9 @@
+{
+  "brand": "My e-commerce",
+  "headline": "Everyday essentials",
+  "cta": "Explore the collection",
+  "background": "#ffffff",
+  "textColor": "#dddddd",
+  "allowedTextColors": ["#dddddd"],
+  "minHeadlineSize": 48
+}

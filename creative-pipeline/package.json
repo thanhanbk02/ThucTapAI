@@ -1,0 +1,12 @@
+{
+  "name": "self-correcting-svg-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generate, inspect and correct a constrained SVG poster",
+  "scripts": {
+    "demo": "node pipeline.cjs",
+    "test": "node test.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright": "1.62.1" }
+}

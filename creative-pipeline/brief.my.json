@@ -1,0 +1,9 @@
+{
+  "brand": "My e-commerce",
+  "headline": "Chọn đơn giản, sống nhẹ nhàng",
+  "cta": "Khám phá ngay",
+  "background": "#f5f2ed",
+  "textColor": "#000000",
+  "allowedTextColors": ["#000000"],
+  "minHeadlineSize": 48
+}

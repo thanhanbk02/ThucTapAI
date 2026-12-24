@@ -1,0 +1,191 @@
+{
+  "result": "checks_passed",
+  "stopReason": "all checks passed",
+  "finalFile": "creative-v2.svg",
+  "versions": [
+    {
+      "file": "creative-v1.svg",
+      "checks": [
+        {
+          "name": "xml_parse",
+          "status": "pass",
+          "method": "Chromium SVG document parser"
+        },
+        {
+          "name": "contrast",
+          "status": "fail",
+          "value": 1.387,
+          "minimum": 4.5
+        },
+        {
+          "name": "allowed_color",
+          "status": "fail",
+          "value": "#d4cfc8",
+          "allowed": [
+            "#000000"
+          ]
+        },
+        {
+          "name": "text_bounds",
+          "status": "fail",
+          "bounds": [
+            {
+              "role": "brand",
+              "x": 90,
+              "y": 114,
+              "width": 286.703125,
+              "height": 44
+            },
+            {
+              "role": "headline",
+              "x": 90,
+              "y": 447,
+              "width": 1390.828125,
+              "height": 102
+            },
+            {
+              "role": "cta",
+              "x": 90,
+              "y": 1284,
+              "width": 380.21875,
+              "height": 44
+            }
+          ],
+          "safeArea": [
+            80,
+            80,
+            1000,
+            1270
+          ]
+        },
+        {
+          "name": "hierarchy",
+          "status": "pass",
+          "headlineSize": 92,
+          "minHeadline": 48,
+          "bodySize": 40
+        },
+        {
+          "name": "overlap",
+          "status": "pass"
+        }
+      ],
+      "changes": [
+        {
+          "field": "color",
+          "from": "#d4cfc8",
+          "to": "#000000"
+        },
+        {
+          "field": "ctaY",
+          "from": 1320,
+          "to": 1200
+        },
+        {
+          "field": "lines",
+          "from": [
+            "Everyday essentials, made simple"
+          ],
+          "to": [
+            "Everyday essentials,",
+            "made simple"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "creative-v2.svg",
+      "checks": [
+        {
+          "name": "xml_parse",
+          "status": "pass",
+          "method": "Chromium SVG document parser"
+        },
+        {
+          "name": "contrast",
+          "status": "pass",
+          "value": 18.806,
+          "minimum": 4.5
+        },
+        {
+          "name": "allowed_color",
+          "status": "pass",
+          "value": "#000000",
+          "allowed": [
+            "#000000"
+          ]
+        },
+        {
+          "name": "text_bounds",
+          "status": "pass",
+          "bounds": [
+            {
+              "role": "brand",
+              "x": 90,
+              "y": 114,
+              "width": 286.703125,
+              "height": 44
+            },
+            {
+              "role": "headline",
+              "x": 90,
+              "y": 447,
+              "width": 843.734375,
+              "height": 212.4000244140625
+            },
+            {
+              "role": "cta",
+              "x": 90,
+              "y": 1164,
+              "width": 380.21875,
+              "height": 44
+            }
+          ],
+          "safeArea": [
+            80,
+            80,
+            1000,
+            1270
+          ]
+        },
+        {
+          "name": "hierarchy",
+          "status": "pass",
+          "headlineSize": 92,
+          "minHeadline": 48,
+          "bodySize": 40
+        },
+        {
+          "name": "overlap",
+          "status": "pass"
+        }
+      ],
+      "changes": []
+    }
+  ],
+  "elapsedMs": 3421,
+  "limitations": [
+    "Only this template is inspected.",
+    "Font metrics are specific to the recorded browser and machine; review appearance in the target renderer.",
+    "Claims, logos, imagery and publishing rights require human review."
+  ],
+  "browser": {
+    "version": "159.0.4402.78",
+    "font": "Arial",
+    "fontFile": "arial.ttf",
+    "executable": "msedge.exe"
+  },
+  "summary": {
+    "initialFailures": [
+      "contrast",
+      "allowed_color",
+      "text_bounds"
+    ],
+    "resolved": [
+      "contrast",
+      "allowed_color",
+      "text_bounds"
+    ],
+    "newFailures": []
+  }
+}
