@@ -2,13 +2,13 @@
 
 **Trạng thái: chưa đủ điều kiện nộp.** Đã tạo hai workflow trong workspace My e-commerce; chưa chứng minh mỗi workflow chạy được 3 brand × 3 brief. Link Dream chỉ hoạt động với người có quyền truy cập workspace. Đừng coi các mẫu dưới đây là sản phẩm đã được các thương hiệu thật duyệt.
 
-Các tên brand trong lượt thử là dữ liệu giả lập nhập vào cùng một brand Dream là My e-commerce, không phải ba brand/workspace Dream riêng. Chưa kiểm chứng người nhận link có quyền mở workflow và kết quả. Đề xuất sửa lỗi của mẫu 18 đang chờ Dream xử lý, chưa được áp dụng hay kiểm thử.
+Các tên brand trong lượt thử là dữ liệu giả lập nhập vào cùng một brand Dream là My e-commerce, không phải ba brand/workspace Dream riêng. Dream hiển thị mẫu 23 đã chia sẻ trong brand; chưa kiểm chứng mentor có quyền mở link workflow và kết quả. Mẫu 18 đã được sửa sang revision 4, nhưng lượt chạy kiểm tra bản sửa đang chờ nhập ảnh và brief.
 
 ## 18 — Phối cảnh trang trí từ ảnh thật
 
 [Mở workflow 18 trong Dream](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/workflows/0f341f5a-3f7d-4e2c-82cc-0ad7b7fdade5)
 
-Workflow gồm năm bước: nhận ảnh và xác nhận quyền → nhận brief → lập kế hoạch → tạo phối cảnh từ ảnh → mô tả và checklist. Mục tiêu là giữ nguyên cấu trúc, lối đi và chi tiết an toàn, nhưng các ràng buộc trong prompt không đảm bảo hình chính xác; người phụ trách phải so lại ảnh gốc trước khi quyết định. Ảnh chỉ là phương án minh họa, không thay cho bản thiết kế kỹ thuật hoặc duyệt an toàn.
+Workflow revision 4 nhận ảnh và xác nhận quyền → nhận brief, bao gồm khu vực được phép → lập kế hoạch → kiểm tra đủ thông tin → tạo phối cảnh từ chỉ dẫn đã lọc hoặc yêu cầu bổ sung → mô tả và checklist. Cảnh báo minh họa nằm trong bản mô tả. Mục tiêu là giữ nguyên cấu trúc, lối đi và chi tiết an toàn, nhưng các ràng buộc trong prompt không đảm bảo hình chính xác; người phụ trách phải so lại ảnh gốc trước khi quyết định. Ảnh chỉ là phương án minh họa, không thay cho bản thiết kế kỹ thuật hoặc duyệt an toàn. Các lượt thử bên dưới dùng revision 3 và không chứng minh revision 4 đã sửa thành công.
 
 [Lượt thử Tết — trung tâm thương mại giả lập](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/workflows/0f341f5a-3f7d-4e2c-82cc-0ad7b7fdade5?run=d254b574-fa3d-46cf-8a20-cda17babb3ef): đã tải ảnh thật, nhập brief và Dream báo hoàn tất, tiêu thụ **2.071 credit**. Dream tạo ảnh cùng checklist; phần tự kiểm tra nêu dải sàn tối không còn thấy rõ, biển có chữ có thể thay đổi, banner che mép ảnh và hai đèn lồng chưa rõ có bị treo hay không. Chưa xác nhận đạt tiêu chí giữ nguyên các khu vực cần bảo vệ; cần đối chiếu ảnh và kiểm tra tại hiện trường. Tên Trung tâm Ánh Dương là giả lập, không phải khách hàng thật.
 
