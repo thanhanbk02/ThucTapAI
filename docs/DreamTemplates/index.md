@@ -7,6 +7,8 @@ title: Vita Dream — đề 18 và 23 (bản nháp)
 
 **Trạng thái: chưa đủ điều kiện nộp.** Đã tạo hai workflow trong workspace My e-commerce; chưa chứng minh mỗi workflow chạy được 3 brand × 3 brief. Link Dream chỉ hoạt động với người có quyền truy cập workspace. Đừng coi các mẫu dưới đây là sản phẩm đã được các thương hiệu thật duyệt.
 
+Các tên brand trong lượt thử là dữ liệu giả lập nhập vào cùng một brand Dream là My e-commerce, không phải ba brand/workspace Dream riêng. Chưa kiểm chứng người nhận link có quyền mở workflow và kết quả. Đề xuất sửa lỗi của mẫu 18 đang chờ Dream xử lý, chưa được áp dụng hay kiểm thử.
+
 ## 18 — Phối cảnh trang trí từ ảnh thật
 
 [Mở workflow 18 trong Dream](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/workflows/0f341f5a-3f7d-4e2c-82cc-0ad7b7fdade5)
