@@ -21,11 +21,11 @@ Các ví dụ sử dụng tên brand và dữ liệu giả lập trong workspace
 
 **Trường hợp áp dụng:** sảnh trung tâm thương mại, sảnh tiệc khách sạn hoặc showroom ô tô.
 
-[Xem trực tiếp ảnh kết quả showroom Tết](results/de18-showroom.webp) — brand giả lập Showroom Minh Tâm, brief đặt một bình hoa mai trên bàn tiếp khách. Dream tạo phối cảnh và checklist; đây là ảnh minh họa, cần kiểm tra trước khi dùng. [Xem phiên chạy trong Dream](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/workflows/0f341f5a-3f7d-4e2c-82cc-0ad7b7fdade5?run=d254b574-fa3d-46cf-8a20-cda17babb3ef).
+[Xem trực tiếp ảnh kết quả showroom Tết](results/de18-showroom-v2.webp) — brand giả lập Showroom Minh Tâm, brief đặt một bình hoa mai trên bàn tiếp khách. Dream tạo phối cảnh và checklist; đây là ảnh minh họa, cần kiểm tra trước khi dùng. [Xem phiên chạy trong Dream](https://dream.vita.day/brands/1f8461c2-8833-4627-af1e-6e403b167c41/workflows/0f341f5a-3f7d-4e2c-82cc-0ad7b7fdade5?run=d254b574-fa3d-46cf-8a20-cda17babb3ef).
 
-![Phối cảnh showroom với bình hoa mai trên bàn](results/de18-showroom.webp)
+![Phối cảnh showroom với bình hoa mai trên bàn](results/de18-showroom-v2.webp)
 
-Ảnh đầu vào dựa trên [ảnh showroom của RichTea](https://commons.wikimedia.org/wiki/File:Interior_of_car_showroom,_Kirkstall_Road,_Leeds_-_geograph.org.uk_-_398946.jpg), giấy phép [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/); ảnh đưa vào Dream là ảnh chụp màn hình của ảnh gốc. Ảnh kết quả đã được Dream thêm bình hoa và được chia sẻ theo cùng giấy phép.
+Ảnh đầu vào là [ảnh showroom của RichTea](https://commons.wikimedia.org/wiki/File:Interior_of_car_showroom,_Kirkstall_Road,_Leeds_-_geograph.org.uk_-_398946.jpg), giấy phép [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), được tải trực tiếp vào workflow. Ảnh kết quả đã được Dream thêm bình hoa và được chia sẻ theo cùng giấy phép.
 
 **Vì sao một brand có thể chi 1.000 USD/năm?** Giả sử một đơn vị làm 12 đợt phương án/năm và tiết kiệm ròng 4 giờ mỗi đợt, với chi phí nhân sự 30 USD/giờ, giá trị thời gian là **1.440 USD/năm** trước phí Dream và chi phí triển khai. Đây là giả định cần xác nhận qua pilot, không phải mức tiết kiệm đã đo.
 
